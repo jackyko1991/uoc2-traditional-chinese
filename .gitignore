@@ -3,8 +3,8 @@
 !.pixi/config.toml
 
 # game-derived text and build output (never commit)
-source/
-dist/
+/source/
+/dist/
 
 # python
 __pycache__/

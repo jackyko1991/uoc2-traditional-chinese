@@ -1,0 +1,13 @@
+# Synthetic test strings (not game text).
+id_chi: "简体中文"
+id_hello: "你好，欢迎来到测试"
+id_count: "剩余{}个单位"
+id_date: "日期：{:%b %d, %Y}"
+id_coords: "[{}，{}]"
+id_printf: "完成%d项"
+id_software: "这个软件很好"
+id_override_me: "原始文本"
+id_ascii: "OK"
+idp_turns:
+  '1': "{}个回合"
+  default: "{}个回合"
