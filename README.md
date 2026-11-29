@@ -13,7 +13,7 @@
 
 ### 安裝（玩家）
 
-1. **建議**：在 Steam 工作坊訂閱本模組：<https://steamcommunity.com/sharedfiles/filedetails/?id=PUBLISHED_FILE_ID>
+1. **建議**：在 Steam 工作坊訂閱本模組：<https://steamcommunity.com/sharedfiles/filedetails/?id=3847939650>
 2. **手動安裝**：把 `uoc2_tc` 資料夾複製到
    `%LOCALAPPDATA%\.uoc2\_packages\uoc2_tc`
 3. 啟動遊戲，在 **選項 → 語言** 選擇 **繁體中文**，然後重新啟動遊戲。
@@ -67,7 +67,7 @@ It covers the text of the **base game and all DLC** (the DLC strings live in the
 
 ### Install (players)
 
-1. **Recommended:** subscribe on the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=PUBLISHED_FILE_ID>
+1. **Recommended:** subscribe on the Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3847939650>
 2. **Manual:** copy the `uoc2_tc` folder to
    `%LOCALAPPDATA%\.uoc2\_packages\uoc2_tc`
 3. Start the game, choose **Options → Language → 繁體中文**, then restart the game.

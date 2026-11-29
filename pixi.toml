@@ -23,6 +23,7 @@ python = "3.12.*"
 fonttools = ">=4.69.1,<5"
 pytest = ">=9.2.0,<10"
 pillow = "*"
+tqdm = ">=4.70.1,<5"
 
 [pypi-dependencies]
 opencc = ">=1.4.2, <2"

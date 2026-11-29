@@ -24,9 +24,11 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -238,10 +240,64 @@ def upload(args: argparse.Namespace, pkg: Path | None) -> None:
             die("upload cancelled")
 
     info("running prep.exe steam_ws_upload ...")
-    r = subprocess.run(cmd, cwd=game)
-    if r.returncode != 0:
-        warn(f"prep.exe exited with code {r.returncode}")
+    rc = run_prep(cmd, game)
+    if rc != 0:
+        warn(f"prep.exe exited with code {rc}")
     sync_id_back(src)
+
+
+# ------------------------------------------------------------------ prep.exe output
+# prep.exe logs lines like "INF Update status: 93.20%" many times per second (and the
+# percentage stalls while Steam commits the item). Show them as one tqdm bar instead.
+STATUS_RE = re.compile(r"Update status:\s*([0-9.]+)\s*%")
+LEVEL_RE = re.compile(r"^(INF|WAR|ERR|DBG|CRI)\s+")
+
+
+def run_prep(cmd: list[str], cwd: Path) -> int:
+    """Run prep.exe, turning its status spam into a progress bar. Returns the exit code."""
+    from tqdm import tqdm
+
+    proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            encoding="utf-8", errors="replace", bufsize=1)
+    bar = None
+    last_pct = None
+    last_change = time.monotonic()
+    try:
+        assert proc.stdout is not None
+        for raw in proc.stdout:
+            line = raw.rstrip()
+            if not line:
+                continue
+            m = STATUS_RE.search(line)
+            if m:
+                pct = float(m.group(1))
+                if bar is None:
+                    bar = tqdm(total=100.0, unit="%", desc="Uploading", dynamic_ncols=True,
+                               bar_format="{desc}: {percentage:5.1f}%|{bar}| "
+                                          "[{elapsed}]{postfix}")
+                now = time.monotonic()
+                if pct != last_pct:
+                    bar.update(max(0.0, pct - bar.n))
+                    last_pct, last_change = pct, now
+                    bar.set_postfix_str("")
+                elif now - last_change > 5:
+                    bar.set_postfix_str(f"waiting for Steam ({now - last_change:.0f}s)")
+                continue
+            level = LEVEL_RE.match(line)
+            text = LEVEL_RE.sub("", line)
+            if level and level.group(1) in ("WAR", "ERR", "CRI"):
+                text = f"{level.group(1)}: {text}"
+            (bar.write if bar else print)(f"  prep: {text}")
+    except KeyboardInterrupt:
+        proc.terminate()
+        raise
+    finally:
+        rc = proc.wait()
+        if bar is not None:
+            if rc == 0 and last_pct is not None:
+                bar.update(100.0 - bar.n)
+            bar.close()
+    return rc
 
 
 # ------------------------------------------------------------------ main
