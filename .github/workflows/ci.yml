@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+
+      - name: Lint glossary YAML
+        run: |
+          pixi run python -c "
+          import glob, sys
+          from ruamel.yaml import YAML
+          yaml = YAML(typ='safe')
+          files = sorted(glob.glob('glossary/*.yml'))
+          for f in files:
+              with open(f, encoding='utf-8') as fh:
+                  yaml.load(fh)
+              print('ok', f)
+          print(len(files), 'glossary file(s) loaded')
+          "
+
+      - name: Run tests
+        run: pixi run test

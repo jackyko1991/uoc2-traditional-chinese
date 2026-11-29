@@ -1,0 +1,24 @@
+# 逐條覆寫 / per-key overrides
+#
+# Format: string id -> final text. Wins over OpenCC + phrases.yml (applied last, verbatim).
+#   id_some_key: "最終文字"
+# Plural ids take a mapping of the same shape as the source, e.g.
+#   idp_some_plural_key:
+#     "1": "…{}…"
+#     "default": "…{}…"
+# Keep placeholders ({} etc.) and line breaks identical to the source string.
+# Use only for one-off fixes that cannot be expressed safely as a phrase rule.
+# Use double-quoted UTF-8 strings; keep keys sorted.
+
+# Source says 質量 (quality) but English is "Quantity:" (HQ force-pool editor field).
+id_edit_hq_fp_quantity: "數量："
+
+# Source misread "Windows settings" as 窗口設置 and garbled the sentence.
+# EN: "Set UI scale independently of Windows settings."
+id_super_tooltip_options_general_ui_scale_menu: "不依Windows設定，獨立設定使用者介面比例"
+
+# Neil Ritchie (short form); a bare "裡奇" phrase rule would be unsafe (這裡奇…).
+id_uk_ritchie_brief: "里奇"
+
+# Options tab "General": TW/HK UI convention is 一般 (mainland 通用)
+id_general: "一般"

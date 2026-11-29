@@ -1,0 +1,69 @@
+[h1]繁體中文翻譯[/h1]
+
+《Unity of Command II》的繁體中文（中性用語）翻譯模組。
+
+[h2]特色[/h2]
+[list]
+[*]以官方簡體中文文字為基礎，經 OpenCC 簡轉繁，再套用社群用詞表與逐條修正
+[*]涵蓋本體與[b]所有 DLC[/b]的文字（沒有購買 DLC 也不影響）
+[*]內附思源黑體繁體版（Noto Sans CJK TC），以標準繁體字形、無襯線字體顯示中文
+[/list]
+
+[h2]使用方式[/h2]
+[olist]
+[*]訂閱本模組
+[*]啟動遊戲，進入 [b]選項 → 語言[/b]，選擇 [b]繁體中文[/b]
+[*]重新啟動遊戲
+[/olist]
+
+[h2]注意：與簡體中文模組衝突[/h2]
+本模組取代遊戲原本的「中文」語言欄位，因此[b]不能[/b]與同樣取代該欄位的簡體中文模組（例如 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3742542328]工作坊 3742542328[/url]）同時使用。請先取消訂閱這類模組。
+
+[h2]意見回饋[/h2]
+發現錯字、不通順或用詞不當的地方？歡迎在下方留言，或到 GitHub 開 Issue／送 Pull Request：
+[url=https://github.com/jackyko1991/uoc2-traditional-chinese]https://github.com/jackyko1991/uoc2-traditional-chinese[/url]
+回報時請附上畫面截圖或原文，方便找到對應字串。
+
+[h2]致謝[/h2]
+[list]
+[*]遊戲與官方簡體中文文字：2x2 Games
+[*]簡繁轉換：OpenCC
+[*]用詞表：社群貢獻者
+[/list]
+
+[hr][/hr]
+
+[h1]Traditional Chinese Translation[/h1]
+
+A Traditional Chinese (neutral 繁體中文) translation of Unity of Command II.
+
+[h2]Features[/h2]
+[list]
+[*]Based on the official Simplified Chinese text, converted with OpenCC and refined with a community glossary and per-string fixes
+[*]Covers the base game and [b]all DLC[/b] text (harmless if you don't own the DLC)
+[*]Bundles Noto Sans CJK TC so Chinese text renders sans-serif with Traditional glyph shapes
+[/list]
+
+[h2]How to use[/h2]
+[olist]
+[*]Subscribe to this item
+[*]Start the game and go to [b]Options → Language[/b], then choose [b]繁體中文[/b]
+[*]Restart the game
+[/olist]
+
+[h2]Conflict with Simplified Chinese mods[/h2]
+This mod replaces the game's "Chinese" language slot, so it [b]cannot[/b] be used together with Simplified Chinese mods that replace the same slot (for example [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3742542328]Workshop item 3742542328[/url]). Unsubscribe from those first.
+
+[h2]Feedback[/h2]
+Found a typo or awkward wording? Leave a comment below, or open an issue / pull request on GitHub:
+[url=https://github.com/jackyko1991/uoc2-traditional-chinese]https://github.com/jackyko1991/uoc2-traditional-chinese[/url]
+A screenshot or the original text helps us find the right string.
+
+[h2]Credits[/h2]
+[list]
+[*]Game and official Simplified Chinese text: 2x2 Games
+[*]Simplified-to-Traditional conversion: OpenCC
+[*]Glossary: community contributors
+[/list]
+
+Not affiliated with or endorsed by 2x2 Games.

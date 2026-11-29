@@ -1,0 +1,17 @@
+# 合法字元白名單 / allowlist for the Simplified-residue heuristic
+#
+# validate.py flags any output char c where s2tw(c) != c and t2s(c) == c.
+# The chars below were checked in every context of the converted corpus and are
+# legitimate Traditional usage. Real errors are fixed in phrases.yml instead.
+# One char per line; text after # is a comment.
+
+里  # 公里/里程碑 and foreign names (克里米亞, 墨索里尼, 古德里安…); 裡 = inside
+征  # 遠征/征服/南征北戰 (徵 only for 徵兵/徵募/象徵)
+干  # 干擾/干預/干涉/若干/相干 (乾/幹 cases fixed by phrases)
+准  # 批准/准許 (準 = 準備/精準)
+游  # 游擊/上游/下游/游標 (遊 = 遊戲/遊玩)
+于  # surname/transliteration: 于爾, 海于格 (於 = preposition)
+岩  # 花崗岩 etc. (巖 is a variant)
+朴  # 朴茨茅斯 Portsmouth (transliteration)
+后  # 王后 (Queen's Own Royal West Kent); 後 = after
+霉  # 倒霉

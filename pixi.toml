@@ -1,0 +1,28 @@
+[workspace]
+authors = ["Jacky Ko <jackkykokoko@gmail.com>"]
+channels = ["conda-forge"]
+name = "uoc2_tc"
+platforms = ["win-64", "linux-64"]
+version = "0.1.0"
+
+[activation.env]
+PYTHONIOENCODING = "utf-8"
+PYTHONUTF8 = "1"
+
+[tasks]
+fetch = "python scripts/fetch_local.py && python scripts/fetch_fonts.py"
+build = "python scripts/build.py"
+validate = { cmd = "python scripts/validate.py", depends-on = ["build"] }
+test = "python -m pytest -q"
+install-local = "python scripts/release.py --local-only"
+release = "python scripts/release.py"
+
+[dependencies]
+python = "3.12.*"
+"ruamel.yaml" = ">=0.19.1,<0.20"
+fonttools = ">=4.69.1,<5"
+pytest = ">=9.2.0,<10"
+pillow = "*"
+
+[pypi-dependencies]
+opencc = ">=1.4.2, <2"

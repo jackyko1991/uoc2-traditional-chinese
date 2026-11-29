@@ -1,0 +1,174 @@
+# 詞彙替換規則 / phrase replacement rules
+#
+# Applied to every string AFTER OpenCC s2tw, as ONE pass of longest-match replacement
+# (no chained re-replacement). Therefore:
+#   - 'from' must be written in s2tw OUTPUT form (Traditional, TW variants: 為 裡 著 群 …).
+#   - 'to' must already be final text (other rules are not applied to it).
+#   - a rule mapping a string to itself is a guard that shields it from shorter rules.
+#   - never include placeholders ({} etc.); they are masked during conversion.
+# Policy and rationale: glossary/README.md. Verify with scripts/build.py + scripts/validate.py.
+
+# ===== A. OpenCC 一對多轉換錯誤 / one-to-many conversion errors
+# OpenCC picked the wrong Traditional character for an ambiguous Simplified one. Verified in context.
+"几乎": "幾乎"  # 几乎 left untouched after 條/方 (茶几 phrase)
+"親王后來": "親王後來"  # 亲王后来说道 = the Prince later said
+"互相干瞪眼": "互相乾瞪眼"  # 干瞪眼 = stare helplessly
+"戰鬥于山間": "戰鬥於山間"  # Churchill: fight in the hills
+"幹河": "乾河"  # wadi = dry riverbed (乾河谷/乾河床)
+"堅實幹燥": "堅實乾燥"  # firm dry ground
+"是隻要": "是只要"  # 只要 = as long as
+"最多隻能": "最多只能"  # 只能 = can only
+"意大利徵俄": "意大利征俄"  # ARMIR: Italian Army in Russia (征 = campaign)
+"曆史": "歷史"  # history (never 曆)
+"回閤": "回合"  # turn (game term); 閤 is wrong
+"延遲迴合": "延遲回合"  # turn delay (editor)
+"併為": "並為"  # 并为 = and for
+"併成為": "並成為"  # 并成为 = and became
+"併發出": "並發出"  # 并发出 = and issued
+"併購買": "並購買"  # 并购买 = and buy (not 併購 merger)
+"想盡早": "想儘早"  # 儘早 = as early as possible
+"優先嚐試": "優先嘗試"  # 嘗試 = attempt
+"一箇中": "一個中"  # 一个中枢/中转站 = a hub (not 箇中)
+"花裡胡硝": "花裡胡哨"  # source typo 胡硝 for 胡哨
+
+# ===== B. 人名地名音譯誤轉 / transliterations corrupted by OpenCC
+# Characters inside foreign names must stay the plain phonetic form (布/托/松/扎/里/夫).
+"佈雷": "布雷"  # Breda, Brescia, Breslau, Brest, Cambrai, Brega, Bradley…
+"佈列斯特": "布列斯特"  # Brest (Brześć)
+"佈德維斯": "布德維斯"  # Budweis
+"貝內文託": "貝內文托"  # Benevento
+"塔蘭託": "塔蘭托"  # Taranto
+"赫里斯託福": "赫里斯托福"  # Khristoforovich (Bagramyan)
+"科爾鬆": "科爾松"  # Korsun
+"新紮姆基": "新扎姆基"  # Nové Zámky
+"裡馬伕斯卡": "里馬夫斯卡"  # Rimavská Sobota
+"裡海": "里海"  # Caspian Sea
+"城市裡加": "城市里加"  # port city Riga
+
+# ===== C. 外文人名地名中的「里」 / 里 inside transliterated names
+# s2tw turns 里 into 裡 (inside) unless it knows the name; restore 里 in foreign names. Collected from every 裡 in the corpus; legit 裡 (這裡/那裡/時間裡/口袋裡…) is untouched.
+"裡-2運輸機": "里-2運輸機"
+"鮑裡索": "鮑里索"
+"迪裡達瓦": "迪里達瓦"
+"埃默裡希": "埃默里希"
+"裡耶卡": "里耶卡"
+"戈裡齊亞": "戈里齊亞"
+"古裡耶夫": "古里耶夫"
+"赫裡什福德": "赫里什福德"
+"胡裡卜蓋": "胡里卜蓋"
+"達爾綏裡": "達爾綏里"
+"裡摩日": "里摩日"
+"裡瓦的亞": "里瓦的亞"
+"裡瓦爾德": "里瓦爾德"
+"裡窩那": "里窩那"
+"馬爾蓋裡塔": "馬爾蓋里塔"
+"馬裡博爾": "馬里博爾"
+"馬裡諾夫卡": "馬里諾夫卡"
+"馬裡烏波爾": "馬里烏波爾"
+"莫濟裡": "莫濟里"
+"馬爾伯裡": "馬爾伯里"
+"涅裡": "涅里"
+"皮裡柯普": "皮里柯普"
+"佩裡格": "佩里格"
+"彼得裡奇": "彼得里奇"
+"彼得裡夫卡": "彼得里夫卡"
+"波德戈裡察": "波德戈里察"
+"裡薩": "里薩"
+"裡米尼": "里米尼"
+"羅肖裡德": "羅肖里德"
+"裡賓斯克": "里賓斯克"
+"爾茲伯裡": "爾茲伯里"
+"什裡夫波特": "什里夫波特"
+"魯斯伯裡": "魯斯伯里"
+"的裡雅斯特": "的里雅斯特"
+"察蓋裡": "察蓋里"
+"奧澤裡夫卡": "奧澤里夫卡"
+"祖裡格": "祖里格"
+"梅契裡": "梅契里"
+"·馬裡·": "·馬里·"
+"海因裡希": "海因里希"
+"埃裡克": "埃里克"
+"埃裡希": "埃里希"
+"艾裡希": "艾里希"
+"弗裡特爾": "弗里特爾"
+"弗裡德": "弗里德"
+"弗裡茨": "弗里茨"
+"裡特·馮": "里特·馮"
+"裡查德": "里查德"
+"麥克裡裡": "麥克里里"
+"斯維裡": "斯維里"
+"維裡克": "維里克"
+"裡卡索利": "里卡索利"
+"托賽裡堡": "托賽里堡"
+"基裡希": "基里希"
+"基裡戰鬥群": "基里戰鬥群"
+"波內裡": "波內里"
+"羅列塔裡": "羅列塔里"
+"克裡沃羅格": "克里沃羅格"
+"斯塔裡察": "斯塔里察"
+"格里戈裡": "格里戈里"
+"·裡德·": "·里德·"
+"·裡奇": "·里奇"
+"薩沃裡": "薩沃里"
+"迪納裡克": "迪納里克"
+"馬爾馬裡卡": "馬爾馬里卡"
+"洛裡安": "洛里安"
+"裡什納賈斯基": "里什納賈斯基"
+"裡森賈克": "里森賈克"
+"富爾裡德": "富爾里德"
+"烏爾裡希": "烏爾里希"
+"德伯裡茨": "德伯里茨"
+
+# ===== D. 介面詞彙（兩岸三地通用） / UI vocabulary: mainland-only -> neutral
+# Only terms that occur in the game text. Choice = form used in Taiwan AND understood/used in Hong Kong.
+"小貼士": "小提示"  # tip (貼士 is HK-only, 小貼士 mainland)
+"信息": "資訊"  # information
+"默認": "預設"  # default
+"視頻": "影像"  # Video settings tab
+"音頻": "音訊"  # Audio settings tab
+"文件夾": "資料夾"  # folder
+"文件": "檔案"  # file (YAML文件, 場景文件, 文件系統)
+"鼠標": "滑鼠"  # mouse
+"光標": "游標"  # cursor
+"屏幕": "螢幕"  # screen
+"全屏": "全螢幕"  # fullscreen
+"高清顯示器": "高解析度顯示器"  # high-DPI display
+"分辨率": "解析度"  # resolution
+"刷新率": "更新率"  # refresh rate
+"菜單": "選單"  # menu
+"窗口設置": "Windows設定"  # source mistranslated 'Windows settings' as 窗口
+"窗口": "視窗"  # window
+"設置": "設定"  # settings / to set (all 18 occurrences are UI/editor)
+"加載": "載入"  # loading
+"保存更改": "儲存更改"  # save (file) — narrative 保存兵力/實力 is kept
+"保存遊戲": "儲存遊戲"  # save game
+"保存環境": "儲存環境"  # save environment (editor)
+"保存名稱": "儲存名稱"  # save name
+"上次保存": "上次儲存"  # last saved
+"讀取保存": "讀取儲存"  # load saved
+"保存場景": "儲存場景"  # save scenario
+"嘗試保存": "嘗試儲存"  # try saving
+"用戶界面": "使用者介面"  # user interface
+"用戶": "使用者"  # user (Steam使用者協議)
+"界面": "介面"  # (UI) screen/page
+"程序": "程式"  # program / programming (credits)
+"創建": "建立"  # create
+"自定義": "自訂"  # custom
+"調試": "除錯"  # debug
+"撤消": "復原"  # Undo (hotkey/button); narrative 撤銷 kept
+"回車鍵": "Enter鍵"  # Enter key
+"下劃線": "底線"  # underscore
+"數字字符": "數字字元"  # alphanumeric characters (萬字符 swastika untouched)
+"個字符": "個字元"  # N characters
+"地圖標": "地圖標"  # guard: 地圖+標籤/標誌, must not become 地圖示
+"圖標": "圖示"  # icon
+"幾率": "機率"  # probability / odds
+"質量": "品質"  # quality (id_edit_hq_fp_quantity = Quantity is fixed in overrides)
+"激活了V": "啟動了V"  # activated the V-weather device
+"並激活": "並啟動"  # activate (a front)
+"激活": "啟用"  # activate (HQ ability / branch)
+
+# ===== E. 人名地名譯名 / proper names
+# Change only when the mainland form matches neither TW nor HK usage. See README (open decisions).
+"斯大林": "史達林"  # Stalin (TW 史達林, HK 史太林; 斯大林 is mainland-only). Also 史達林格勒, 史達林諾
+"丘吉爾": "邱吉爾"  # Churchill (TW & HK 邱吉爾)

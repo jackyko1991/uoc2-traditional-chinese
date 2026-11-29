@@ -1,0 +1,12 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# game-derived text and build output (never commit)
+source/
+dist/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
